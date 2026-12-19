@@ -117,7 +117,7 @@ Overall, call-time information carries some signam about urgency, but not enough
 - **A single train/test split.** The results come from one split of about 2,100 test calls, so small differences between models (about one percentage point) should not be over-interpreted.
 
 ### Next Steps
-**1. **Adjust the decision threshold.** Lowering the probability cutoff for calling a case urgent would increase recall at the cost of precision. The right balance depends on how the Rangers weigh a missed urgent animal against an unnecessary dispatch. (In this analysis, lowering the cutoff from 0.5 to 0.3 raised recall from 61% to 84% while precision fell from 65% to 55%.)
+1. **Adjust the decision threshold.** Lowering the probability cutoff for calling a case urgent would increase recall at the cost of precision. The right balance depends on how the Rangers weigh a missed urgent animal against an unnecessary dispatch. (In this analysis, lowering the cutoff from 0.5 to 0.3 raised recall from 61% to 84% while precision fell from 65% to 55%.)
 2. **Use stronger validation.** Repeated cross-validation, or a time-based split (training on earlier years and testing on later ones), would give a more reliable estimate and show whether the model holds up as recording practices change.
 3. **Try other models and features.** Gradient boosting models could be tested, as well as more detailed location information (such as the specific park) and weather data, which may relate to animal condition.
 4. **Examine the missing and early data.** Investigating why 11% of calls lack a condition, and why 2018 differs from later years, could improve the target definition and reduce noise.
