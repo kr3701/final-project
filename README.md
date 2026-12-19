@@ -89,12 +89,14 @@ By default, a call is labeled urgent when the model's predicted probability is a
 
 **Table 2. Random forest performance at different thresholds (test set)**
 
-![Features Importance Plot](features_importance.png)
+![Threshold Table](table_2.png)
 
 Lowering the threshold trades precision for recall. At 0.3, the model catches 83.5% of urgent calls (compared with 61.4% at 0.5), which would reduce the number of missed urgent animals from 328 to roughly 140. The cost is more false alarms: precision falls to 55.1% and accuracy to 65.9%, which is still above the 59.6% baseline. Raising the threshold to 0.6 has the opposite effect: 74.5% of flagged calls are truly urgent, but only 41.2% of urgent calls are caught. The best threshold depends on how costly a missed urgent animal is compared with an unnecessary dispatch, which is a decision for the Rangers and not something the data can settle. These thresholds were evaluated on the test set to illustrate the trade-off. A threshold chosen for real use should be selected on separate validation data.
 
 ### Which features matter
 The importance scores are low and spread out (the top feature scores 0.099), so no single feature dominates the predictions. The top four are numeric: month of the call (0.099), hour (0.072), number of animals (0.070), and year (0.070). Next come animal class (birds and small mammals), species status (domestic and native), raccoons, and the "WBF" call source. Several of these match patterns in the exploratory analysis: the share of urgent calls varied by month (from about 33% in June to 51% in February) and by year, was far lower for domestic animals, and was lower for the WBF call source. Importance scores for random forests tend to favor numeric features, which offer many possible split points, so the high ranking of month, hour, and year should be interpreted with caution. Also, each animal class and species is split into separate columns by one-hot encoding, which lowers the score of each individual category. The scores show which features the model relied on, not what causes an animal to be urgent.
+
+![Features Importance Plot](features_importance.png)
 
 ### Overal interpretation
 Overall, the models predict urgency better than chance and better than the baseline, but they definitely not reliable: about 71% accuracy and an AUC of about 0.77 mean that a substantial number of calls would be misclassified. This is plausible given the available information. The models see only basic facts about the call (what kind of animal, where, when, and who reported it), and not the animal's actual state, which rangers judge on arrival and record using their own discretion. Differences in how rangers record conditions, including the lower share of urgent calls in 2018, add further noise. The models are therefore better suited to flagging calls for closer attention than to deciding on their own how to respond. 
