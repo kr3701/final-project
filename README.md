@@ -31,8 +31,8 @@ Fields that describe what happened after the ranger arrived would not be known w
 - **Borough**: Staten Islands has the highest urgent share of ~49% and the Bronx the lowest with ~36%
 - **Time**: urgent shares range from ~33% of calls in June to 51% in February. The share in 2018 (~25%) is lower than in later years (37-46%), which **may** reflect a change in how rangers record conditions.
 
-![Target Distribution](downloads/target.png)
-![Urgent Share by Animal Class](downloads/urgent.png)
+![Target Distribution](target.png)
+![Urgent Share by Animal Class](urgent.png)
 
 ## 3. Models and Methods
 ### Prediction task and evaluation split
@@ -68,7 +68,7 @@ All analysis was done in Python in Google Colab in the EDA and Modeling notebook
 Table 1 shows test-set performance for all five models. 
 
 **Table 1. Test-set performance (2,102 calls)**
-![Test Set Performance](downloads/table.png)
+![Test Set Performance](table.png)
 
 ### Performance relative to the baseline
 The baseline reaches 59.5% accuracy only by predicting "not urgent" for every call, so it catches none of the urgent calls (recall of 0) and has an ROC AUC of 0.500, which is equivalent to guessing. Both models improve on this: The random forest raises accuracy by about 12 percentage points (to 71.2%) and ROC AUC to 0.771, and logistic regression reaches 70% and 0.743. Call-time information therefore carries real signal about whether an animal is urgent. 
@@ -82,14 +82,14 @@ Adding the species-name embeddings made almost no difference. For the random for
 ### Errors and what they mean in practice
 Of the 2,102 test calls, 849 (40.4%) were urgent. The random forest correctly identified 521 of these and missed 328, a recall of 61%, so roughly 39% of urgent animals would have gone unflagged. It also flagged 278 non-urgent calls as urgent, which means that of the 799 calls it labeled urgent, about 65% were truly urgent (precision) and about 35% were false alarms. Logistic regression shows a similar pattern: it caught slightly more urgent calls (530 versus 521) but produced more false alarms (312 versus 278). Missing an urgent animal is probably the more costly error in this setting, so the number of missed urgent calls is the main weakness of both models.
 
-![Confusion Matrix](downloads/confusion_matrix.png)
+![Confusion Matrix](confusion_matrix.png)
 
 ### Adjusting the decision threshold
 By default, a call is labeled urgent when the model's predicted probability is at least 0.5. Table 2 shows how the random forest's performance changes at other cutoffs.
 
 **Table 2. Random forest performance at different thresholds (test set)**
 
-![Features Importance Plot](downloads/features_importance.png)
+![Features Importance Plot](features_importance.png)
 
 Lowering the threshold trades precision for recall. At 0.3, the model catches 83.5% of urgent calls (compared with 61.4% at 0.5), which would reduce the number of missed urgent animals from 328 to roughly 140. The cost is more false alarms: precision falls to 55.1% and accuracy to 65.9%, which is still above the 59.6% baseline. Raising the threshold to 0.6 has the opposite effect: 74.5% of flagged calls are truly urgent, but only 41.2% of urgent calls are caught. The best threshold depends on how costly a missed urgent animal is compared with an unnecessary dispatch, which is a decision for the Rangers and not something the data can settle. These thresholds were evaluated on the test set to illustrate the trade-off. A threshold chosen for real use should be selected on separate validation data.
 
